@@ -46,6 +46,7 @@ Navigate to the new app then scroll down to "General Settings" and click "Edit".
 Add any callback URLs your app may use for the authorization/token acquisition, then save.
 
 ![image](https://user-images.githubusercontent.com/3858485/116587493-6ab9d080-a912-11eb-936b-d5182c5ee187.png)
+![image](https://user-images.githubusercontent.com/3858485/116587687-9b016f00-a912-11eb-9414-419efe2a10aa.png)
 
 ## Including Groups (API Server Roles) in the JWT
 
@@ -156,24 +157,22 @@ URL containing the OKTA account (dev-12123555) and authorization server (default
 ``` 
 AUTH_VERIFICATION_KEY=/home/admin/platform-api-tmp/okta.pem
 ```
-You can obtain the public key / cert via the JWKS endpoint (see https://docs.wso2.com/display/IS541/JSON+Web+Key+Set+Endpoint) and you then need to convert this to a PEM format.
-The JWKS URL is at `https://<IS_HOST>:<IS_HTTPS_PORT>/oauth2/jwks`. 
+You can obtain the public key / cert via Okta's JWKS endpoint and you then need to convert the key to a PEM format.
+The JWKS URL is at `https://[account name].okta.com/oauth2/[authorization server name]/v1/keys`. 
 Copy the `key` element of the payload as below
 
-![image](https://user-images.githubusercontent.com/3858485/116558825-c034b400-a8f7-11eb-95a0-da8bd3e23737.png)
+![image](https://user-images.githubusercontent.com/3858485/116618840-88e5f780-a937-11eb-91a1-8959e202932d.png)
 
 To convert JWKS to PEM you can for example use this web site - https://8gwifi.org/jwkconvertfunctions.jsp.
 Paste the JWK key and hit submit, then copy the resulting public key and save it to the local file system - in the example above it was saved to `/home/admin/platform-api-tmp/wso2-key.pem`
 
-![image](https://user-images.githubusercontent.com/3858485/116559115-ff630500-a8f7-11eb-96ad-0718ea76c4b1.png)
-
-![image](https://user-images.githubusercontent.com/3858485/116587687-9b016f00-a912-11eb-9414-419efe2a10aa.png)
+![image](https://user-images.githubusercontent.com/3858485/116618927-adda6a80-a937-11eb-8751-f1d8d2773d67.png)
 
 ## Set the OpenId Connect Discovery URL
 
-Will be in the format below. Replace host and port with the correct values for your deployment:
+Will be in the format below. Replace `account name` and `authorization server name` with the correct values for your deployment:
 ```
-AUTH_DISCOVERY_OIDC_URL=https://ec2.eu-central.compute.amazonaws.com:9443/oauth2/oidcdiscovery/.well-known/openid-configuration
+AUTH_DISCOVERY_OIDC_URL=https://[account name].okta.com/oauth2/[authorization server name]/.well-known/openid-configuration
 ```
 
 
