@@ -70,5 +70,88 @@ Also make sure the service provider is issuing JWT and that you add an audience 
 
 The tokens must be requested with the "openid" and "organization" scope. The latter is required so that the organization attribute of the user is included in the tokens.
 
+## Example JWT 
+
+The payload section of a JWT obtained from WSO2 that contains all required attributes will look similar to this:
+```
+{
+  "sub": "harry",
+  "aut": "APPLICATION_USER",
+  "iss": "https://localhost:9443/oauth2/token",
+  "groups": [
+    "org-admin",
+    "Internal/everyone",
+    "platform-admin"
+  ],
+  "given_name": "Harry",
+  "aud": [
+    "hTa_o_7z2lBYrELD9cm3lvVK9IMa",
+    "platform-api-server"
+  ],
+  "upn": "harry",
+  "nbf": 1619702089,
+  "azp": "hTa_o_7z2lBYrELD9cm3lvVK9IMa",
+  "scope": "openid organization",
+  "organization": "my-org",
+  "exp": 1619705689,
+  "iat": 1619702089,
+  "family_name": "H",
+  "jti": "f30911fa-6675-4f30-8d47-19fb3e791888",
+  "email": "harry@email.com"
+}
+```
  
+# Configure the API Server
+
+## Properties for claim and username extraction:
+
+```
+AUTH_EXTRACTION_USER_PRINCIPAL=$.upn
+```
+Will evaluate to "harry" given the JWT example above.
+
+```
+AUTH_EXTRACTION_ORGS=$.organization
+```
+Will evaluate to
+```
+my-org
+```
+
+```
+AUTH_EXTRACTION_ROLES=$.groups
+```
+Will evaluate to
+```
+[
+    "org-admin",
+    "Internal/everyone",
+    "platform-admin"
+  ]
+```
+## Properties for JWT verification
+
+```
+AUTH_VERIFICATION_AUD=platform-api-server
+```
+Must match the `aud` property in the JWT token - see example above
+
+```
+AUTH_VERIFICATION_ISSUER=https://localhost:9443/oauth2/token
+```
+The URL of your wso2 realm.
+
+``` 
+AUTH_VERIFICATION_KEY=/Users/swenhelge/platform-api-tmp/wso2-key.pem
+```
+The location of public key used by keycloak - you need to download it from the "Realm Settings" in keycloak:
+![image](https://user-images.githubusercontent.com/3858485/116533161-f4e54300-a8d8-11eb-92d9-8a0544e5cd81.png) 
+
+## Set the OpenId Connect Discovery URL
+
+Will be in the format below. Replace host, port and realm (`apim-connector` in the example below) with the correct values for your deployment:
+```
+AUTH_DISCOVERY_OIDC_URL=https://ec2.eu-central.compute.amazonaws.com:9443/oauth2/oidcdiscovery/.well-known/openid-configuration
+```
+
 
