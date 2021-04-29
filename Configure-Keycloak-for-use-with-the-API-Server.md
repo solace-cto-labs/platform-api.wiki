@@ -68,6 +68,55 @@ Click "Create" to add a new mapper. Set the new mapper up as follows:
 
 ![image](https://user-images.githubusercontent.com/3858485/116529175-8ef6bc80-a8d4-11eb-8a5a-a4664e71dbc9.png)
 
+### Add audience (aud) mapper
 
+Click "Create" to add a new mapper. Set the new mapper up as follows:
+![image](https://user-images.githubusercontent.com/3858485/116529816-3bd13980-a8d5-11eb-9675-d3b853f5c855.png)
+
+## Modify the Client Scope settings
+Disable "Full Scope Allowed":
+![image](https://user-images.githubusercontent.com/3858485/116530151-9b2f4980-a8d5-11eb-8779-88423079278f.png)
+
+## Preview the JWT token
+
+Go to the "Client Scopes tab of your client and the sub-tab "Evaluate". Select the user you created previously:
+
+![image](https://user-images.githubusercontent.com/3858485/116530446-f5c8a580-a8d5-11eb-822e-78c4b06b9c08.png)
+
+Then you can preview the token, check that it contains the right `aud`, `resource_access / roles` and `organizations` attributes:
+
+![image](https://user-images.githubusercontent.com/3858485/116530797-5526b580-a8d6-11eb-8d82-826907bb00a0.png)
+
+Here is an example:
+```
+{
+  "exp": 1619689009,
+  "iat": 1619688709,
+  "jti": "dd8c2095-e96f-4ee8-96c6-f3262b1508f9",
+  "iss": "http://localhost:8180/auth/realms/apim-connector",
+  "aud": "platform-api-server",
+  "sub": "bfd13823-9987-446c-b4f8-5f9793be50bf",
+  "typ": "Bearer",
+  "azp": "platform-api-server",
+  "session_state": "297121ef-77d0-4d3d-85ef-64ab2c9ef208",
+  "acr": "1",
+  "resource_access": {
+    "platform-api-server": {
+      "roles": [
+        "org-admin",
+        "platform-admin"
+      ]
+    }
+  },
+  "scope": "openid profile",
+  "organizations": [
+    "my-org"
+  ],
+  "name": "Harry H",
+  "preferred_username": "harry",
+  "given_name": "Harry",
+  "family_name": "H"
+}
+```
 
 
