@@ -123,5 +123,57 @@ Here is an example:
   "family_name": "H"
 }
 ```
+# Configure the API Server
 
+## Properties for claim and username extraction:
+
+```
+AUTH_EXTRACTION_USER_PRINCIPAL=$.preferred_username
+```
+Will evaluate to "harry" given the JWT example above.
+
+```
+AUTH_EXTRACTION_ORGS=$.organizations
+```
+Will evaluate to
+```
+[
+    "my-org"
+  ]
+```
+
+```
+AUTH_EXTRACTION_ROLES=$.resource_access['platform-api-server'].roles
+```
+Will evaluate to
+```
+[
+        "org-admin",
+        "platform-admin"
+      ]
+```
+## Properties for JWT verification
+
+```
+AUTH_VERIFICATION_AUD=platform-api-server
+```
+Must match the `aud` property in the JWT token - see example above
+
+```
+AUTH_VERIFICATION_ISSUER=http://localhost:8180/auth/realms/apim-connector
+```
+The URL of your keycloak realm, `apim-connector` is the realm name. Replace if you use another realm.
+
+``` 
+AUTH_VERIFICATION_KEY=/Users/swenhelge/platform-api-tmp/keycloak_local_key.pem
+```
+The location of public key used by keycloak - you need to download it from the "Realm Settings" in keycloak:
+![image](https://user-images.githubusercontent.com/3858485/116533161-f4e54300-a8d8-11eb-92d9-8a0544e5cd81.png) 
+
+## Set the OpenId Connect Discovery URL
+
+Will be in the format below. Replace host, port and realm (`apim-connector` in the example below) with the correct values for your deployment:
+```
+AUTH_DISCOVERY_OIDC_URL=http://localhost:8180/auth/realms/apim-connector/.well-known/openid-configuration
+```
 
