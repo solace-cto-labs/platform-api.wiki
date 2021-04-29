@@ -145,7 +145,7 @@ Will evaluate to
 ## Properties for JWT verification
 
 ```
-AUTH_VERIFICATION_AUD=platform-api-server
+AUTH_VERIFICATION_AUD= 0oancf26sFegoXz8l5d6
 ```
 Must match the `aud` property in the JWT token - see example above
 
