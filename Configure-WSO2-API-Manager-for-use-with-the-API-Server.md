@@ -142,14 +142,22 @@ AUTH_VERIFICATION_ISSUER=https://localhost:9443/oauth2/token
 The URL of your wso2 realm.
 
 ``` 
-AUTH_VERIFICATION_KEY=/Users/swenhelge/platform-api-tmp/wso2-key.pem
+AUTH_VERIFICATION_KEY=/home/admin/platform-api-tmp/wso2-key.pem
 ```
-The location of public key used by keycloak - you need to download it from the "Realm Settings" in keycloak:
-![image](https://user-images.githubusercontent.com/3858485/116533161-f4e54300-a8d8-11eb-92d9-8a0544e5cd81.png) 
+You can obtain the public key / cert via the JWKS endpoint (see https://docs.wso2.com/display/IS541/JSON+Web+Key+Set+Endpoint) and you then need to convert this to a PEM format.
+The JWKS URL is at `https://<IS_HOST>:<IS_HTTPS_PORT>/oauth2/jwks`. 
+Copy the `key` element of the payload as below
+
+![image](https://user-images.githubusercontent.com/3858485/116558825-c034b400-a8f7-11eb-95a0-da8bd3e23737.png)
+
+To convert JWKS to PEM you can for example use this web site - https://8gwifi.org/jwkconvertfunctions.jsp.
+Paste the JWK key and hit submit, then copy the resulting public key and save it to the local file system - in the example above save it inot `/home/admin/platform-api-tmp/wso2-key.pem`
+
+![image](https://user-images.githubusercontent.com/3858485/116559115-ff630500-a8f7-11eb-96ad-0718ea76c4b1.png)
 
 ## Set the OpenId Connect Discovery URL
 
-Will be in the format below. Replace host, port and realm (`apim-connector` in the example below) with the correct values for your deployment:
+Will be in the format below. Replace host and port with the correct values for your deployment:
 ```
 AUTH_DISCOVERY_OIDC_URL=https://ec2.eu-central.compute.amazonaws.com:9443/oauth2/oidcdiscovery/.well-known/openid-configuration
 ```
