@@ -151,7 +151,7 @@ Copy the `key` element of the payload as below
 ![image](https://user-images.githubusercontent.com/3858485/116558825-c034b400-a8f7-11eb-95a0-da8bd3e23737.png)
 
 To convert JWKS to PEM you can for example use this web site - https://8gwifi.org/jwkconvertfunctions.jsp.
-Paste the JWK key and hit submit, then copy the resulting public key and save it to the local file system - in the example above save it inot `/home/admin/platform-api-tmp/wso2-key.pem`
+Paste the JWK key and hit submit, then copy the resulting public key and save it to the local file system - in the example above it was saved to `/home/admin/platform-api-tmp/wso2-key.pem`
 
 ![image](https://user-images.githubusercontent.com/3858485/116559115-ff630500-a8f7-11eb-96ad-0718ea76c4b1.png)
 
