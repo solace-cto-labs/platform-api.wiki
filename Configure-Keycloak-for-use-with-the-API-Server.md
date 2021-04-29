@@ -77,9 +77,14 @@ Click "Create" to add a new mapper. Set the new mapper up as follows:
 Disable "Full Scope Allowed":
 ![image](https://user-images.githubusercontent.com/3858485/116530151-9b2f4980-a8d5-11eb-8779-88423079278f.png)
 
+## Setup the Client Scopes
+Go to the "Client Scopes" tab of your client and the sub-tab "Setup". Set the default and optional client scopes as shown below:
+
+![image](https://user-images.githubusercontent.com/3858485/116530936-83a49080-a8d6-11eb-9f61-b8c8def5e57e.png)
+
 ## Preview the JWT token
 
-Go to the "Client Scopes tab of your client and the sub-tab "Evaluate". Select the user you created previously:
+Go to the "Client Scopes" tab of your client and the sub-tab "Evaluate". Select the user you created previously:
 
 ![image](https://user-images.githubusercontent.com/3858485/116530446-f5c8a580-a8d5-11eb-822e-78c4b06b9c08.png)
 
