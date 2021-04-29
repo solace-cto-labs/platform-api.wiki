@@ -28,7 +28,7 @@ Add a new client and set the callback url and web-origin (for CORS). Use the cor
 
 ![image](https://user-images.githubusercontent.com/3858485/116525752-bea3c580-a8d0-11eb-9bf0-e4ad08d54397.png)
 
-![image](https://user-images.githubusercontent.com/3858485/116525964-fdd21680-a8d0-11eb-999a-95c7456311a3.png)
+![image](https://user-images.githubusercontent.com/3858485/116531936-98355880-a8d7-11eb-87bf-0fc6b72035a4.png)
 
 ## Add roles to the client
 
