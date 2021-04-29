@@ -48,5 +48,7 @@ Navigate to "Service Provider" -> "Add", add a name and register the provider:
 Then edit your service provider selecting it in "Service Provider" -> "List"
 ![image](https://user-images.githubusercontent.com/3858485/116540542-35958a00-a8e2-11eb-85bf-0c9f1d939dad.png)
 
+Ensure the "Claim Configuration" looks similar: 
+![image](https://user-images.githubusercontent.com/3858485/116552885-73e67580-a8f1-11eb-8ba7-304e4b40c122.png)
 
 
