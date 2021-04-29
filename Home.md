@@ -99,7 +99,7 @@ The user authenticated with this token is `api1@gmail.com`, belongs to one organ
 TODO, tested with:
 * Keycloak - [[Configure Keycloak for use with the API Server]]
 * WSO2 API Manager (Identity Server) - [[Configure WSO2 API Manager for use with the API Server]]
-* Okta
+* Okta - [[Configure Okta for use with the API Server]]
 
 
 ### Obtaining a JWT
