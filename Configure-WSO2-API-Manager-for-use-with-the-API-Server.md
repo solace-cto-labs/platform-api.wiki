@@ -48,7 +48,20 @@ Navigate to "Service Provider" -> "Add", add a name and register the provider:
 Then edit your service provider selecting it in "Service Provider" -> "List"
 ![image](https://user-images.githubusercontent.com/3858485/116540542-35958a00-a8e2-11eb-85bf-0c9f1d939dad.png)
 
+### Claim Configuration
 Ensure the "Claim Configuration" looks similar: 
 ![image](https://user-images.githubusercontent.com/3858485/116552885-73e67580-a8f1-11eb-8ba7-304e4b40c122.png)
 
+### OAuth/OpenID Connect Configuration
+
+Open the section "Inbound Authentication Configuration" sub section "OAuth/OpenID Connect Configuration" and click "Edit":
+
+![image](https://user-images.githubusercontent.com/3858485/116553584-32a29580-a8f2-11eb-9b74-4b29b442b71e.png)
+
+Ensure you set the correct callback url. This depends on your deployment and how your client app authorizes users and obtains tokens
+
+![image](https://user-images.githubusercontent.com/3858485/116553908-84e3b680-a8f2-11eb-96fe-19987e429d39.png)
+
+Also make sure the service provider is issuing JWT and that you add an audience claim. If not enabled enable the "Role based scope validator"
+![image](https://user-images.githubusercontent.com/3858485/116554183-ce340600-a8f2-11eb-9e01-8e5665283fef.png)
 
