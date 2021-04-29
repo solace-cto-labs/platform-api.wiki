@@ -1,0 +1,52 @@
+# Configure WSO2 API Manager for use with the API Server
+
+## Add roles
+
+Navigate to "Users and Roles" -> "Add". Then click "Add new role".
+Add both `org-admin` and `platform-admin` roles.
+![image](https://user-images.githubusercontent.com/3858485/116538445-717b2000-a8df-11eb-89b1-9b310968af2a.png)
+
+![image](https://user-images.githubusercontent.com/3858485/116538627-adae8080-a8df-11eb-8b50-0af81678d367.png)
+
+![image](https://user-images.githubusercontent.com/3858485/116538736-d3d42080-a8df-11eb-8a29-364ab31f4bb4.png)
+
+## Add user
+
+Navigate to "Users and Roles" -> "Add". Then click "Add new user".
+
+![image](https://user-images.githubusercontent.com/3858485/116539144-5a88fd80-a8e0-11eb-8272-13eb7a2a3332.png)
+
+In the next step associate roles with the user as required
+
+![image](https://user-images.githubusercontent.com/3858485/116539257-7e4c4380-a8e0-11eb-8f47-2f25859eca10.png)
+
+## Add organization association(s)
+
+We will use the `organization` attribute of the user profile to store organization membership. The API Server expects a list of orgs separated by space character.
+
+Once the user is created click "User Profile" on your user's entry in the list and click to edit the `default` profile.
+Add e.g. "my-org" to the `organization` attribute:
+
+![image](https://user-images.githubusercontent.com/3858485/116539439-b5baf000-a8e0-11eb-93ef-0c19914b70c8.png)
+
+![image](https://user-images.githubusercontent.com/3858485/116539654-05012080-a8e1-11eb-89b9-723defe138d0.png)
+
+## Configure OpenId Scope for organization
+This is necessary so the `organization` attribute of the user profile is included in the JWT
+
+Navigate to "OICD Scope" -> "Add". Set scope name to `organization` and then "Add OIDC Claim"
+![image](https://user-images.githubusercontent.com/3858485/116539946-6f19c580-a8e1-11eb-856f-aadf1477d551.png)
+
+Select `organization` from the drop down list then click "Finish":
+![image](https://user-images.githubusercontent.com/3858485/116540173-b4d68e00-a8e1-11eb-8e29-2e5fb643464a.png)
+
+## Configure Service Provider for the API Server
+
+Navigate to "Service Provider" -> "Add", add a name and register the provider:
+![image](https://user-images.githubusercontent.com/3858485/116540440-0ed75380-a8e2-11eb-8166-fc9674b6a909.png)
+
+Then edit your service provider selecting it in "Service Provider" -> "List"
+![image](https://user-images.githubusercontent.com/3858485/116540542-35958a00-a8e2-11eb-85bf-0c9f1d939dad.png)
+
+
+
