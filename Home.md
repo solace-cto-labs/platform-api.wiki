@@ -97,7 +97,7 @@ The user authenticated with this token is `api1@gmail.com`, belongs to one organ
 ### Example IdP Configurations
 
 TODO, tested with:
-* Keycloak
+* Keycloak - [[Configure Keycloak for use with the API Server]]
 * WSO2 Identity Manager
 * Okta
 
