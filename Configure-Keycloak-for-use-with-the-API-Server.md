@@ -58,9 +58,9 @@ We need to set up mappers for these attributes.
 
 ### Add groups (organizations) mapper
 
-Click "Create" to add a new mapper.
-Set the new mapper up as follows:
+Click "Create" to add a new mapper. Set the new mapper up as follows:
 
+![image](https://user-images.githubusercontent.com/3858485/116529175-8ef6bc80-a8d4-11eb-8a5a-a4664e71dbc9.png)
 
 
 
