@@ -40,7 +40,7 @@ Now we need to add the roles (org-admin, platform-admin) to the client
 
 ![image](https://user-images.githubusercontent.com/3858485/116527183-50f89900-a8d2-11eb-9f38-4b546394b9a8.png)
 
-## Add user to roles
+## Add roles to user
 
 Navigate to the user you created and switch to the role mappings tab - then in the "client roles" field select the name of the client you created (in the example `platform-api-server`).
 This will load the roles and you can assign both of the roles created previously to the user
@@ -48,6 +48,12 @@ This will load the roles and you can assign both of the roles created previously
 ![image](https://user-images.githubusercontent.com/3858485/116527413-8b623600-a8d2-11eb-8831-88ad0aaecf9d.png)
 
 ![image](https://user-images.githubusercontent.com/3858485/116527637-d2502b80-a8d2-11eb-9d83-e59d33e08a1e.png)
+
+## Add groups to user
+Navigate to the user you created and switch to the groups tab.
+Add the `my-org` group to the user:
+
+![image](https://user-images.githubusercontent.com/3858485/116529497-f01e9000-a8d4-11eb-8719-4fe68aed2444.png)
 
 ## Add mappers to the client
 
