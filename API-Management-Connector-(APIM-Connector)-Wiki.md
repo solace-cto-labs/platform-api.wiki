@@ -121,6 +121,7 @@ The following environment variables modify the configuration of the API Server.
 | LOG_LEVEL     | Enabled log level, all higher severity logs will also be emitted; uses [pino](https://www.npmjs.com/package/pino/v/3.0.0) log levels    | debug | N | debug |
 | DB_URL | The mongo db connection URL. Any database referenced in the URL will be ignored. The server uses the `platform` database for configuration data and a dedicated database per organization. |  | Y | Local database: `mongodb://localhost:27017/solace-platform?retryWrites=true`, Cloud (Atlas): `mongodb+srv://user:password@sandbox.ywyvl.mongodb.net/solace-platform?retryWrites=true&w=majority`|
 | PLATFORM_PORT | HTTP port of the server, defaults to `3000` if omitted | 3000 | N | 9090 |
+| APIS_PROXY_MODE | Switch the APIS resource into Event Portal proxy mode, which automatically exposes all Event API products | false | N | true |
 | **Authentication/IdP** |
 | FILE_USER_REGISTRY | Path to the user registry file for basic authentication. | | Y |  /home/admin/users.json |
 | AUTH_EXTRACTION_USER_PRINCIPAL | JSON path to locate  the attribute containing the user name in the JWT | $.upn | N | $.preferred_username
