@@ -1,23 +1,21 @@
-# Quickstart Guide
+# Prerequisite - Getting Started with PubSub+ Cloud
 
-## Prerequisite - Getting Started with PubSub+ Cloud
+## Accessing PubSub+ Cloud
 
-### Accessing PubSub+ Cloud
+## Creating Your Event Broker Service
 
-### Creating Your Event Broker Service
+## Creating an API Token
 
-### Creating an API Token
+# Deploying the API Management Connector
 
-## Deploying the API Management Connector
+## Environment Variables
 
-### Environment Variables
+## Docker based Deployment
 
-### Docker based Deployment
+#  Configuring the APIM Connector using the REST API
 
-##  Configuring the APIM Connector using the REST API
-
-## Configuring the APIM Connector using the Demo Portal
+# Configuring the APIM Connector using the Demo Portal
 
 ## Integrating the Connector with API Management Platforms
 
-### WSO2 APi Management
+## WSO2 APi Management
