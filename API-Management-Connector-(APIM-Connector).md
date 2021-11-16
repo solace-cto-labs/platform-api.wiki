@@ -1,7 +1,3 @@
-# API Management Connector (APIM-Connector)
+# Introduction
 
-## Introduction
-
-## Quick Start Guide
-
-## Auth Configuration
+# Getting Started 
