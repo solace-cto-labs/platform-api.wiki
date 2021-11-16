@@ -91,12 +91,14 @@ You can use the following steps to create an API token:
 3.  In the top-right corner, click the **Create Token** button.
     ![](https://docs.solace.com/Resources/Images/Cloud/restapi/use_api_tokens_2_thumb_500_0.jpg)
 4.  On the **Create Token** page, in the **Token Name** box, type a unique name for the API token.
-5.  On the _Select Permissions_ section, click the toggle beside the permission you want to enable . To determine which permissions to enable, see the REST endpoints beside each permission on the [**Create Token** page](https://console.solace.cloud/api-tokens/create) and enable the permissions for the following endpoints:
+5.  On the _Select Permissions_ section, click the toggle beside the permission you want to enable . 
+
+Please enable the permissions for the following endpoints:
 * My Service, Organization Services
   ![image](https://user-images.githubusercontent.com/3858485/142032860-101aa0ec-fc4b-4555-90e5-9dfc81308b63.png)
 * Event Portal -> Designer Read
   ![image](https://user-images.githubusercontent.com/3858485/142033214-1fc87724-d9a5-490d-be41-39f7ef6df517.png)
-* Event Portal -> 
+* Event Portal -> Event API Products Read
   ![image](https://user-images.githubusercontent.com/3858485/142033518-0c25cb2a-8f7b-405c-9473-ea6cc8bb1249.png)
 
 # Deploying the API Management Connector
