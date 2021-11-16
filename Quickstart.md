@@ -103,7 +103,12 @@ Please enable the permissions for the following endpoints:
 
 # Deploying the API Management Connector
 
+The Connector consists of multiple docker container. The minimum deployment consists of the Connector Server and Mongo DB for data storage.
+We provide a [simple docker compose template](https://github.com/solace-iot-team/platform-api/tree/main/simple-docker-compose) that also deploys a demo API Management portal for Async APIs that's useful for debugging and prototype/POC activities.
+
 ## Environment Variables
+[sample environment configuration file](https://github.com/solace-iot-team/platform-api/blob/main/simple-docker-compose/.env)
+[Environment Configuration](./Environment-Configuration-Variables)
 
 ## Docker based Deployment
 
