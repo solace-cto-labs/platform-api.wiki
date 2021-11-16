@@ -1,6 +1,4 @@
-# API Management Connector (APIM-Connector) Wiki
-
-## Auth Overview
+# API Management Connector (APIM-Connector) Auth Overview
 
 The API server provides both HTTP Basic Authentication and Bearer Token/JWT mechanisms.
 Either of the mechanisms are sufficient for authentication. Basic Authentication is deprecated and only provided for backwards compatibility.
