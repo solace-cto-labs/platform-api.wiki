@@ -1,8 +1,9 @@
 # Prerequisite - Getting Started with PubSub+ Cloud
+To get started with PubSub+ Cloud, you can use a trial account. The sections below provide an overview and the Solace Doc site contains more detailed information to [get started](https://docs.solace.com/Cloud/ggs_signup.htm).
 
 ## Accessing PubSub+ Cloud
 
-## Creating Your Event Broker Service
+
 
 ## Creating an API Token
 
