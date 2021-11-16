@@ -72,6 +72,29 @@ You've now created your event broker service!
 
 ## Creating an API Token
 
+To connect your APIM-Connector to Solace Cloud, you need an API token as the connector utilises the Solace Cloud REST API. 
+
+To get an API token, you must generate it in the PubSub+ Cloud Console. You generate and manage API tokens at an account level and also configure the permissions it has (i.e., a subset of the permissions you have when you log in to the PubSub+ Cloud)
+
+Before you can start managing APItoken for using the PubSub+ Cloud RESTAPIs, you require the following:
+
+*   A PubSub+ Cloud account.
+*   A role assigned that allows you create an APItoken and assign the proper permissions to that APItoken. In the steps below, we show the permissions available for assigning if your account had the Administrator role.
+
+The following steps show you how to create an API token that has the permissions to use a majority of the PubSub+ Cloud REST API, Event Portal REST API, and event broker service REST API. It's important to note that after you create the APItoken, you cannot modify a token's permissions. If you require updated permissions, you must create another token. 
+
+You can use the following steps to create an API token:
+
+1.  Log in to PubSub+ Cloud. If you belong to multiple accounts (or Workspaces), select the account you want to create anAPItoken for when prompted after logging in.
+2.  At the bottom of the left-hand menu, click the user icon, and then click **Token Management**.
+    ![](https://docs.solace.com/Resources/Images/Cloud/restapi/use_api_tokens_1_thumb_500_0.png)
+3.  In the top-right corner, click the **Create Token** button.
+    ![](https://docs.solace.com/Resources/Images/Cloud/restapi/use_api_tokens_2_thumb_500_0.jpg)
+4.  On the **Create Token** page, in the **Token Name** box, type a unique name for the API token.
+5.  On the _Select Permissions_ section, click the toggle beside the permission you want to enable . To determine which permissions to enable, see the REST endpoints beside each permission on the [**Create Token** page](https://console.solace.cloud/api-tokens/create) and enable the permissions for the following endpoints:
+
+
+
 # Deploying the API Management Connector
 
 ## Environment Variables
