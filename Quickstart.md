@@ -41,10 +41,34 @@ To manage event streaming, you use Mission Control. Mission Control. Mission Con
 Cluster Manager You use this tool create, configure, and manage event broker services. For more information, see [Cluster Manager](Event-Mesh/Cluster-Manager.htm). MeshManager You use this tool to visualize and connect your event broker services. For more information, see [MeshManager (Beta)](Event-Mesh/Mesh-Builder.htm).
 
 The following illustration shows where Mission Control is located and where you can select Cluster Manager and MeshManager:
+
 ![](https://docs.solace.com/Resources/Images/Cloud/welcome_page_mc_thumb_500_0.png)
 
 To learn more about the other capabilities provided in Solace Cloud see [Tour of the PubSub+ Cloud Console](https://docs.solace.com/Cloud/ggs_login.htm#tour-pubsub-cloud) on the Solace Docs site.
 
+## Creating your Event Broker Service
+
+After you have logged into the PubSub+Cloud Console, you'll see a welcome page with a navigation bar on the left-hand side of the page:
+
+![](https://docs.solace.com/Resources/Images/Cloud/welcome_page_only.png)
+
+On the navigation bar, is Mission Control. Mission Control allows you create and configure event streaming. In particular, you use **Cluster Manager** to create and manage your event broker service. When you launch Cluster Manager, you go to the **Services** page. This page shows you the event broker services that are available to you. If this your first service on the account, there won't be any services. Follow these steps to create your event broker service:
+
+1.  If you aren't logged into PubSub+ Cloud, in a browser, go to the PubSub+ Cloud [login page](https://console.solace.cloud/login).
+2.  In the PubSub+Cloud Console, on the navigation bar, select Cluster Manager .
+3.  On the **Services** page, click the **Create Service** button located on the top right corner of the page or click the **Create Service** card.
+4.  In the **Select Service Type** step, select the type of service to use.
+    
+    For your first event broker service, select any available service type. PubSub+ Cloud offers service types that provide various levels of messaging performance. Some of these service types may be inaccessible before configuring a billing method for your account. You can request access to additional service types later. If you have a trial account, you will only have access to one Developer service. For now, select **Developer**.
+    
+5.  In the **Select Cloud** step, select a cloud provider from the drop-down menu. For example, select **Amazon Web Services**.
+6.  In the **Select Region** step, choose where the you want the service to run. To do this, click the map and choose a region for the provider you selected, and then click **OK**. For your first event broker service, choose the region closest to your geographical location. For example, choose **Canada Central (Montreal)**.
+7.  In the **Service Details** step, do the following:
+    *   Leave the default version in the **Select Your Broker Version** drop-down.
+    *   Enter a name for the event broker service in the **Service Name** field. An event broker service is identified by its name.
+8.  Click **Start Service** to create your first event broker service.
+    
+You've now created your event broker service!
 
 ## Creating an API Token
 
