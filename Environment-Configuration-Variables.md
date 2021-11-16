@@ -1,4 +1,4 @@
-# Environment Configuration
+# Environment Configuration Variables
 
 The following environment variables modify the configuration of the API Server.
 
