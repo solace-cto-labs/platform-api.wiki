@@ -1,1 +1,7 @@
-Welcome to the platform-api wiki!
+# API Management Connector (APIM-Connector)
+
+## Introduction
+
+## Quick Start Guide
+
+## Auth Configuration
