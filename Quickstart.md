@@ -107,10 +107,26 @@ The Connector consists of multiple docker container. The minimum deployment cons
 We provide a [simple docker compose template](https://github.com/solace-iot-team/platform-api/tree/main/simple-docker-compose) that also deploys a demo API Management portal for Async APIs that's useful for debugging and prototype/POC activities.
 
 ## Environment Variables
-[sample environment configuration file](https://github.com/solace-iot-team/platform-api/blob/main/simple-docker-compose/.env)
-[Environment Configuration](./Environment-Configuration-Variables)
+
+For the docker deployment you'll need an environment file and we provide a [sample environment configuration file](https://github.com/solace-iot-team/platform-api/blob/main/simple-docker-compose/.env).
+
+The core variables required by the connector are documented [here](./Environment-Configuration-Variables).
+
 
 ## Docker based Deployment
+
+The sample docker template sets up all components of the API-Management Connector using docker-compose:
+* Connector Services
+* Database Backend - Mongodb
+* Sample/Demo Portal Application
+* Nginx as reverse proxy
+
+The [README of the simple docker template](https://github.com/solace-iot-team/platform-api/blob/main/simple-docker-compose/README.md) contains more detailed information on:
+1. The files that are part of the template
+2. [Files on the host system](https://github.com/solace-iot-team/platform-api/blob/main/simple-docker-compose/README.md#files-on-host-systems)
+3. [Configuration of the user registry](https://github.com/solace-iot-team/platform-api/blob/main/simple-docker-compose/README.md#files-on-host-systems)
+4. [Configuring the environment variables](https://github.com/solace-iot-team/platform-api/blob/main/simple-docker-compose/README.md#configuring-the-environment-variables)
+5. [Running docker compose](https://github.com/solace-iot-team/platform-api/blob/main/simple-docker-compose/README.md#running-docker-compose)
 
 #  Configuring the APIM Connector using the REST API
 
