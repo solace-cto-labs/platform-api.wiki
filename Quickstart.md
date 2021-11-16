@@ -3,22 +3,19 @@ To get started with PubSub+ Cloud, you can use a trial account. The sections bel
 
 ## Accessing PubSub+ Cloud
 
-Before You Begin
-----------------
+### Before You Begin
 
-Before you begin, you require an email address to register your trial account. For more information, see [Creating a Free Trial Account](#sign-up-create-account).
+Before you begin, you require an email address to register your trial account (see below). 
 
-To use PubSub+ Cloud, you require a supported web browser. For a list of supported browsers, see [Supported Web Browsers](supported-web-browsers.htm).
+To use PubSub+ Cloud, you require a supported web browser. For a list of supported browsers, see [Supported Web Browsers](https://docs.solace.com/Cloud/supported-web-browsers.htm).
 
-Creating a Free Trial Account
------------------------------
+#### Creating a Free Trial Account
 
 To get started, you need an account. If you don't have one yet, you can sign up for a Free Trial PubSub+ Cloud account a web browser; otherwise, use your account to login using the steps in the following section. The Free Trial account is sufficient for this and the other tutorials in this help, but you can use a Starter, Professional, or Enterprise account as well.
 
 *   In your browser, visit the [New Account](https://console.solace.cloud/login) page, enter the requested information, and you'll be logged into the PubSub+ Cloud.
 
-Logging in to the PubSub+Cloud Console
---------------------------------------
+### Logging in to the PubSub+Cloud Console
 
 To start using PubSub+ Cloud, log in to the PubSub+Cloud Console. From there take a look around to familiarize yourself with the interface:
 
@@ -27,14 +24,13 @@ To start using PubSub+ Cloud, log in to the PubSub+Cloud Console. From there tak
 3.  You should now be logged in to the PubSub+Cloud Console.
 4.  [Take a tour](#tour-pubsub-cloud) of the Cloud Console if it's your first time; otherwise, jump in and start some other [tutorials](#next-tutorials).
 
-Tour of the PubSub+Cloud Console
---------------------------------
+### Tour of the PubSub+Cloud Console
 
 Before you start your journey to learn about PubSub+ Cloud, let's take a tour of the Cloud Console.
 
 The first page is the **Welcome** page that shows the tools that you can use, based on the roles that you're assigned. On the left, is a **navigation bar** that remains static so that you can jump from tool to tool as required. On the bottom of the navigation bar, these are the actions available:
 
-Learn &Help Links to the PubSub+ Cloud documentation, feature introductions, Solace Developer Community, Support page, and a chat to directly contact us. Notifications System information about your account. For more information, see [System Notifications](gc_system_notification.htm). User & Account Your profile information, account details, managing APItokens, notification settings, and a menu to switch accounts if your profile is part of more than one PubSub+ Cloud account. For more information about account, see [Managing PubSub+ Cloud Accounts and Users](cloud-managing-account.htm).
+Learn &Help Links to the PubSub+ Cloud documentation, feature introductions, Solace Developer Community, Support page, and a chat to directly contact us. Notifications System information about your account. For more information, see [System Notifications](gc_system_notification.htm). User & Account Your profile information, account details, managing API tokens, notification settings, and a menu to switch accounts if your profile is part of more than one PubSub+ Cloud account. For more information about account, see [Managing PubSub+ Cloud Accounts and Users](cloud-managing-account.htm).
 
 If you are on a trial, on the **Welcome** page, the top-right corner shows the number days left in your trial.
 
