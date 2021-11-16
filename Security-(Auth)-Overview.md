@@ -1,5 +1,3 @@
-# API Management Connector (APIM-Connector) Auth Overview
-
 The API server provides both HTTP Basic Authentication and Bearer Token/JWT mechanisms.
 Either of the mechanisms are sufficient for authentication. Basic Authentication is deprecated and only provided for backwards compatibility.
 
@@ -13,7 +11,7 @@ Currently there are two roles:
 
 The role model may be refined in subsequent releases.
 
-### File Based User Registry
+# File Based User Registry
 
 Basic authentication uses a file based user registry. It is intended for demo/test purposes as it stores passwords in clear text.
 See below for a short example, the repo contains a full example:
@@ -41,7 +39,7 @@ Each user is defined by an object with the properties
 The file based user registry is a JSON file listing users, their passwords and roles.
 The location of the user registry is configurable (see "Environment Configuration")
 
-### Identity Provider Integration
+# Identity Provider Integration
 
 JWT tokens are validated locally, the validation and extraction of user roles, groups is configurable (see "Environment Configuration").
 
@@ -92,7 +90,7 @@ The user authenticated with this token is `api1@gmail.com`, belongs to one organ
 }
 ```
 
-### Example IdP Configurations
+# Example IdP Configurations
 
 Tested with:
 * Keycloak - [[Configure Keycloak for use with the API Server]]
@@ -100,7 +98,7 @@ Tested with:
 * Okta - [[Configure Okta for use with the API Server]]
 
 
-### Obtaining a JWT
+# Obtaining a JWT
 
 The API Explorer (Swagger UI) can be used to obtain a token. The API definition is configured with a Open Id Connect Discovery URL that the API Explorer uses to find out the authorization and token endpoints for the IdP that the API Server is configured to use.
 
