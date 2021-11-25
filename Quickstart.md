@@ -122,12 +122,11 @@ The sample docker template sets up all components of the API-Management Connecto
 * Sample/Demo Portal Application
 * Nginx as reverse proxy
 
-The [README of the simple docker template](https://github.com/solace-iot-team/platform-api/blob/main/simple-docker-compose/README.md) contains more detailed information on:
-1. The files that are part of the template
-2. [Files on the host system](https://github.com/solace-iot-team/platform-api/blob/main/simple-docker-compose/README.md#files-on-host-systems)
-3. [Configuration of the user registry](https://github.com/solace-iot-team/platform-api/blob/main/simple-docker-compose/README.md#files-on-host-systems)
-4. [Configuring the environment variables](https://github.com/solace-iot-team/platform-api/blob/main/simple-docker-compose/README.md#configuring-the-environment-variables)
-5. [Running docker compose](https://github.com/solace-iot-team/platform-api/blob/main/simple-docker-compose/README.md#running-docker-compose)
+The [README of the simple docker template](https://github.com/solace-iot-team/platform-api/blob/main/simple-docker-compose/README.md) contains more detailed information on the files that are part of the template:
+1. [Files on the host system](https://github.com/solace-iot-team/platform-api/blob/main/simple-docker-compose/README.md#files-on-host-systems)
+2. [Configuration of the user registry](https://github.com/solace-iot-team/platform-api/blob/main/simple-docker-compose/README.md#files-on-host-systems)
+3. [Configuring the environment variables](https://github.com/solace-iot-team/platform-api/blob/main/simple-docker-compose/README.md#configuring-the-environment-variables)
+4. [Running docker compose](https://github.com/solace-iot-team/platform-api/blob/main/simple-docker-compose/README.md#running-docker-compose)
 
 #  Configuring the APIM Connector using the REST API
 
