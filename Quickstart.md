@@ -11,7 +11,7 @@ To use PubSub+ Cloud, you require a supported web browser. For a list of support
 
 #### Creating a Free Trial Account
 
-To get started, you need an account. If you don't have one yet, you can sign up for a Free Trial PubSub+ Cloud account a web browser; otherwise, use your account to login using the steps in the following section. The Free Trial account is sufficient for this and the other tutorials in this help, but you can use a Starter, Professional, or Enterprise account as well.
+If you don't have a Solace Cloud Account yet, you can sign up for a Free Trial PubSub+ Cloud account via a web browser; otherwise, use your account to login using the steps in the following section. The Free Trial account is sufficient for this and the other tutorials in this help, but you can use a Starter, Professional, or Enterprise account as well.
 
 *   In your browser, visit the [New Account](https://console.solace.cloud/login) page, enter the requested information, and you'll be logged into the PubSub+ Cloud.
 
