@@ -185,7 +185,7 @@ curl 'http://localhost:9090/v1/my-org/services' \
 
 Create an Environment:
 ```
-curl --location --request POST 'http://localhost:9090/v1/{org_name}/environments' \
+curl --location --request POST 'http://{connector_host}:{connector_port}/v1/{org_name}/environments' \
 --user {org_admin_name}:{org_admin_pwd}> \
 --header 'Content-Type: application/json' \
 --data-raw '{
@@ -208,9 +208,10 @@ curl --location --request POST 'http://localhost:9090/v1/{org_name}/environments
 
 ## Create an API (Async API)
 
+`Test-API`
 
 ```
-curl --location --request PUT 'http://localhost:9090/v1/{org_name}/apis/Test-API' \
+curl --location --request PUT 'http://{connector_host}:{connector_port}/v1/{org_name}/apis/Test-API' \
 --user {org_admin_name}:{org_admin_pwd}> \
 --header 'Content-Type: text/plain' \
 --data-raw '{
@@ -438,7 +439,7 @@ curl --location --request PUT 'http://localhost:9090/v1/{org_name}/apis/Test-API
 `Test-API_PRODUCT`
 
 ```
-curl --location --request POST 'http://localhost:9090/v1/{org_name}/apiProducts' \
+curl --location --request POST 'http://{connector_host}:{connector_port}/v1/{org_name}/apiProducts' \
 --user {org_admin_name}:{org_admin_pwd}> \
 --header 'Content-Type: application/json' \
 --data-raw '{
@@ -483,7 +484,7 @@ curl --location --request POST 'http://localhost:9090/v1/{org_name}/apiProducts'
 
 
 ```
-curl --location --request POST 'http://localhost:9090/v1/{org_name}/developers' \
+curl --location --request POST 'http://{connector_host}:{connector_port}/v1/{org_name}/developers' \
 --header 'Content-Type: application/json' \
 --user {org_admin_name}:{org_admin_pwd}> \
 --data-raw '{
