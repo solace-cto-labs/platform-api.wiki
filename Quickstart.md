@@ -38,7 +38,8 @@ To access these services, you can select the tool from the navigation bar or cli
 
 To manage event streaming, you use Mission Control. Mission Control. Mission Control provides the following tools:
 
-Cluster Manager You use this tool create, configure, and manage event broker services. For more information, see [Cluster Manager](Event-Mesh/Cluster-Manager.htm). MeshManager You use this tool to visualize and connect your event broker services. For more information, see [MeshManager (Beta)](Event-Mesh/Mesh-Builder.htm).
+* Cluster Manager: You use this tool create, configure, and manage event broker services. For more information, see [Cluster Manager](Event-Mesh/Cluster-Manager.htm). 
+* MeshManager: You use this tool to visualize and connect your event broker services. For more information, see [MeshManager (Beta)](Event-Mesh/Mesh-Builder.htm).
 
 The following illustration shows where Mission Control is located and where you can select Cluster Manager and MeshManager:
 
