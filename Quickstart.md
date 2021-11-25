@@ -174,9 +174,16 @@ curl --location --request POST 'http://{connector_host}:{connector_port}/v1/orga
 
 ## Create an environment - register a PubSub+ broker as an API gateway
 
-* `{service_id}`
+* `{service_id}`: the id of a PubSub+ broker in your Solace Cloud account. You can use the first cURL command below to retrieve a list of available services and their service ids.
 * if required adjust the protocols in the request - the Connector verifies that these protocols are enabled on the service you specify with `{service_id}`
 
+Retrieve services in the associated Solace Cloud account:
+```
+curl 'http://localhost:9090/v1/my-org/services' \
+--user {org_admin_name}:{org_admin_pwd}>
+```
+
+Create an Environment:
 ```
 curl --location --request POST 'http://localhost:9090/v1/{org_name}/environments' \
 --user {org_admin_name}:{org_admin_pwd}> \
@@ -201,9 +208,10 @@ curl --location --request POST 'http://localhost:9090/v1/{org_name}/environments
 
 ## Create an API (Async API)
 
+
 ```
-curl --location --request PUT 'http://localhost:9090/v1/my-org/apis/Test-API' \
---header 'Authorization: Basic YXBpLXVzZXI6U29sYWNlMTIzIQ==' \
+curl --location --request PUT 'http://localhost:9090/v1/{org_name}/apis/Test-API' \
+--user {org_admin_name}:{org_admin_pwd}> \
 --header 'Content-Type: text/plain' \
 --data-raw '{
   "components": {
@@ -422,8 +430,16 @@ curl --location --request PUT 'http://localhost:9090/v1/my-org/apis/Test-API' \
 ## Create an API Product
 
 ```
-curl --location --request POST 'http://localhost:9090/v1/my-org/apiProducts' \
---header 'Authorization: Basic YXBpLXVzZXI6U29sYWNlMTIzIQ==' \
+  "apis": [
+      "Test-API"
+  ],
+```
+
+`Test-API_PRODUCT`
+
+```
+curl --location --request POST 'http://localhost:9090/v1/{org_name}/apiProducts' \
+--user {org_admin_name}:{org_admin_pwd}> \
 --header 'Content-Type: application/json' \
 --data-raw '{
   "apis": [
@@ -462,9 +478,14 @@ curl --location --request POST 'http://localhost:9090/v1/my-org/apiProducts' \
 ## Create a developer
 
 ```
-curl --location --request POST 'http://localhost:9090/v1/my-org/developers' \
+"userName": "daisy"
+```
+
+
+```
+curl --location --request POST 'http://localhost:9090/v1/{org_name}/developers' \
 --header 'Content-Type: application/json' \
---header 'Authorization: Basic YXBpLXVzZXI6U29sYWNlMTIzIQ==' \
+--user {org_admin_name}:{org_admin_pwd}> \
 --data-raw '{
     "email": "daisy@duck.com",
     "firstName": "Daisy",
@@ -474,32 +495,21 @@ curl --location --request POST 'http://localhost:9090/v1/my-org/developers' \
 ```
 
 ## Create an app
+* `{developer_name}`
+
 
 ```
-curl --location --request POST 'http://localhost:9090/v1/my-org/teams/shippingline/apps' \
---header 'Authorization: Basic YXBpLXVzZXI6U29sYWNlMTIzIQ==' \
+curl --location --request POST 'http://localhost:9090/v1/{org_name}/developers/{developer_name}/apps' \
+--user {org_admin_name}:{org_admin_pwd}> \
 --header 'Content-Type: application/json' \
 --data-raw '{
-  "name": "https___api_preprod_euw1_traxens_io_ws_rest_callback_mock_server",
-  "internalName": "myBrokerNamingConvention",    
-  "displayName": "https___api_preprod_euw1_traxens_io_ws_rest_callback_mock_server",
+  "name": "my-app",   
+  "displayName": "my-app",
   "expiresIn": 0,
   "apiProducts": [
     "Test-API_PRODUCT"
   ],
-  "attributes": [
-    {
-      "name": "equipmentId",
-      "value": "E1,E2"
-    }
-  ],
   "credentials": {
-    "expiresAt": -1,
-    "issuedAt": 0,
-    "secret": {
-      "consumerKey": "my-key",
-      "consumerSecret": "my-secret"
-    }
   }
 }'
 ```
