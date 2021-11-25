@@ -473,7 +473,15 @@ curl --location --request POST 'http://localhost:9090/v1/my-org/apiProducts' \
 ## Create a developer
 
 ```
-
+curl --location --request POST 'http://localhost:9090/v1/my-org/developers' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Basic YXBpLXVzZXI6U29sYWNlMTIzIQ==' \
+--data-raw '{
+    "email": "daisy@duck.com",
+    "firstName": "Daisy",
+    "lastName": "Duck",
+    "userName": "daisy"
+}'
 ```
 
 ## Create an app
