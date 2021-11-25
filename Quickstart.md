@@ -139,6 +139,8 @@ In this section we will configure the connector with a tenant and create all the
 5. Create a developer
 6. Create an app that is using the API Product
 
+The Connector's REST API is documented using Open API and you can explore the API by browsing to `http://{connector_host}:{connector_port}/api-explorer`.
+
 ## Conventions
 
 The API call examples below use curl.
@@ -172,39 +174,26 @@ curl --location --request POST 'http://{connector_host}:{connector_port}/v1/orga
 
 ## Create an environment - register a PubSub+ broker as an API gateway
 
+* `{service_id}`
+* if required adjust the protocols in the request - the Connector verifies that these protocols are enabled on the service you specify with `{service_id}`
+
 ```
-curl --location --request POST 'http://localhost:9090/v1/my-org/environments' \
---header 'Authorization: Basic YXBpLXVzZXI6U29sYWNlMTIzIQ==' \
+curl --location --request POST 'http://localhost:9090/v1/{org_name}/environments' \
+--user {org_admin_name}:{org_admin_pwd}> \
 --header 'Content-Type: application/json' \
 --data-raw '{
   "name": "dev",
-  "displayName": "dev display",
+  "displayName": "dev display name",
   "description": "dev environment",
-  "serviceId": "1i5g7tif6z8n",
+  "serviceId": "{service_id}",
   "exposedProtocols": [
     {
       "name": "secure-mqtt",
       "version": "3.1.1"
     },
     {
-      "name": "mqtt",
-      "version": "3.1.1"
-    },
-    {
-      "name": "http",
-      "version": "1.1"
-    },
-    {
       "name": "https",
       "version": "1.1"
-    },
-    {
-      "name": "jms",
-      "version": "1.1"
-   },
-    {
-      "name": "smf",
-      "version": "smf"
     }
   ]
 }'
