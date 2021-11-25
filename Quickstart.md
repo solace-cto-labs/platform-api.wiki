@@ -128,10 +128,10 @@ The [README of the simple docker template](https://github.com/solace-iot-team/pl
 3. [Configuring the environment variables](https://github.com/solace-iot-team/platform-api/blob/main/simple-docker-compose/README.md#configuring-the-environment-variables)
 4. [Running docker compose](https://github.com/solace-iot-team/platform-api/blob/main/simple-docker-compose/README.md#running-docker-compose)
 
-#  Configuring the APIM Connector using the REST API
+# Configuring the APIM Connector using the REST API
 
-# Configuring the APIM Connector using the Demo Portal
+TBD
 
-## Integrating the Connector with API Management Platforms
+# Integrating the Connector with API Management Platforms
 
-## WSO2 APi Management
+## WSO2 API Management
