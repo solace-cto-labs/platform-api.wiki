@@ -130,8 +130,384 @@ The [README of the simple docker template](https://github.com/solace-iot-team/pl
 
 # Configuring the APIM Connector using the REST API
 
-TBD
+In this section we will configure the connector with a tenant and create all the resources required to eventually allow a developer to register an app, that provides access to a Solace Event Broker:
+
+1. Set up a tenant in the connector
+2. Create an environment - register a PubSub+ broker as an API gateway
+3. Create an API (Async API)
+4. Create an API Product - associating the API with an environment and configuring the allowed protocols
+5. Create a developer
+6. Create an app that is using the API Product
+
+## Conventions
+
+The API call examples below use curl.
+
+The following place holders are used in the cURL commands, you need to replace these with the correct values:
+* `{connector_host}`: host name or IP of the connector server
+* `{connector_port}`: port of the connector server
+* `{org_admin_name}`: user name of a user with org-admin privileges 
+* `{org_admin_pwd}`: password of the user with org-admin privileges
+* `{org_name}`: name of the organisation/tenant you want to create
+
+## Set up an organisation (tenant) in the connector
+
+In order to create an organisation the call must be made using credentials of a user with `platform-admin` privileges.
+(refer back to the deployment section which outlines how the users are configured).
+
+In the call below you need to replace the following (in addition to the common placeholders documented above):
+* `{connector_admin_name}`: user name of a user with platform-admin privileges 
+* `{connector_admin_pwd}`: password of the user with platform-admin privileges
+* `{cloud_token}`: an API token for Solace Cloud - see above for how to create this token
+
+```
+curl --location --request POST 'http://{connector_host}:{connector_port}/v1/organizations' \
+--user {connector_admin_name}:{connector_admin_pwd}> \
+--header 'Content-Type: application/json' \
+--data-raw '{
+  "name": "{org_name}",
+  "cloud-token": "{cloud_token}"
+}'
+```
+
+## Create an environment - register a PubSub+ broker as an API gateway
+
+```
+curl --location --request POST 'http://localhost:9090/v1/my-org/environments' \
+--header 'Authorization: Basic YXBpLXVzZXI6U29sYWNlMTIzIQ==' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+  "name": "dev",
+  "displayName": "dev display",
+  "description": "dev environment",
+  "serviceId": "1i5g7tif6z8n",
+  "exposedProtocols": [
+    {
+      "name": "secure-mqtt",
+      "version": "3.1.1"
+    },
+    {
+      "name": "mqtt",
+      "version": "3.1.1"
+    },
+    {
+      "name": "http",
+      "version": "1.1"
+    },
+    {
+      "name": "https",
+      "version": "1.1"
+    },
+    {
+      "name": "jms",
+      "version": "1.1"
+   },
+    {
+      "name": "smf",
+      "version": "smf"
+    }
+  ]
+}'
+```
+
+## Create an API (Async API)
+
+```
+curl --location --request PUT 'http://localhost:9090/v1/my-org/apis/Test-API' \
+--header 'Authorization: Basic YXBpLXVzZXI6U29sYWNlMTIzIQ==' \
+--header 'Content-Type: text/plain' \
+--data-raw '{
+  "components": {
+    "schemas": {
+      "SensorEvent": {
+        "$schema": "http://json-schema.org/draft-04/schema#",
+        "description": "",
+        "type": "object",
+        "properties": {
+          "communicationDate": {
+            "type": "integer"
+          },
+          "signedCommunication": {
+            "type": "boolean"
+          },
+          "events": {
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "tripPlanId": {
+                        "type": "integer"
+                      },
+                      "sensorName": {
+                        "type": "string"
+                      },
+                      "communicationType": {
+                        "type": "string"
+                      },
+                      "eventType": {
+                        "type": "string"
+                      },
+                      "gps": {
+                        "type": "string"
+                      },
+                      "sensorValues": {
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "Uncertainty": {
+                                "type": "string"
+                              },
+                              "Compass Direction": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "Uncertainty",
+                              "Compass Direction"
+                            ]
+                          }
+                        ]
+                      },
+                      "sensorValue": {
+                        "type": "string"
+                      },
+                      "deviceSerialNumber": {
+                        "type": "string"
+                      },
+                      "eventDate": {
+                        "type": "integer"
+                      },
+                      "sensorId": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "deviceSerialNumber",
+                      "eventDate",
+                      "eventType",
+                      "communicationType",
+                      "gps",
+                      "sensorName",
+                      "sensorValue",
+                      "sensorValues",
+                      "tripPlanId",
+                      "sensorId"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "deviceSerialNumber": {
+            "type": "string"
+          },
+          "validatedSignature": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "events",
+          "deviceSerialNumber",
+          "communicationDate",
+          "signedCommunication",
+          "validatedSignature"
+        ]
+      }
+    },
+    "messages": {
+      "GeoSensorEvent": {
+        "payload": {
+          "$ref": "#/components/schemas/SensorEvent"
+        },
+        "description": "",
+        "schemaFormat": "application/vnd.aai.asyncapi+json;version=2.0.0",
+        "contentType": "application/json"
+      },
+      "SensorEvent": {
+        "payload": {
+          "$ref": "#/components/schemas/SensorEvent"
+        },
+        "description": "",
+        "schemaFormat": "application/vnd.aai.asyncapi+json;version=2.0.0",
+        "contentType": "application/json"
+      }
+    }
+  },
+  "servers": {},
+  "channels": {
+    "traxens/feed/{shippingline}/v1/{equipmentId}/{sensor}/{sensorvalue}": {
+      "publish": {
+        "message": {
+          "$ref": "#/components/messages/SensorEvent"
+        }
+      },
+      "parameters": {
+        "shippingline": {
+          "schema": {
+            "type": "string"
+          }
+        },
+        "sensor": {
+          "schema": {
+            "type": "string",
+            "enum": [
+              "HUMIDITY",
+              "LIGHT",
+              "DOOR",
+              "GEOFENCE"
+            ]
+          }
+        },
+        "sensorvalue": {
+          "schema": {
+            "type": "string"
+          }
+        },
+        "equipmentId": {
+          "schema": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "traxens/feed/{shippingline}/v1/{equipmentId}/{geosensor}/{longitude}": {
+      "publish": {
+        "message": {
+          "$ref": "#/components/messages/GeoSensorEvent"
+        }
+      },
+      "parameters": {
+        "geosensor": {
+          "schema": {
+            "type": "string",
+            "enum": [
+              "GEOPOSITIONING"
+            ]
+          }
+        },
+        "shippingline": {
+          "schema": {
+            "type": "string"
+          }
+        },
+        "equipmentId": {
+          "schema": {
+            "type": "string"
+          }
+        },
+        "longitude": {
+          "schema": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "asyncapi": "2.0.0",
+  "info": {
+    "x-generated-time": "2021-07-15 15:03 UTC",
+    "description": "",
+    "title": "WebSub API",
+    "x-view": "provider",
+    "version": "1",
+    "x-origin": {
+      "vendor": "solace",
+      "name": "event-portal"
+    }
+  }
+}'
+```
+
+## Create an API Product
+
+```
+curl --location --request POST 'http://localhost:9090/v1/my-org/apiProducts' \
+--header 'Authorization: Basic YXBpLXVzZXI6U29sYWNlMTIzIQ==' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+  "apis": [
+      "Test-API"
+  ],
+  "approvalType": "auto",
+  "attributes": [
+  ],
+  "description": "Test-API_PRODUCT",
+  "displayName": "Test-API_PRODUCT",
+  "environments": [
+    "dev"
+  ],
+  "name": "Test-API_PRODUCT",
+  "pubResources": [
+  ],
+  "subResources": [
+  ],
+  "protocols": [
+    {
+      "name": "jms",
+      "version": "1.1"
+    }
+  ],
+  "clientOptions": {
+    "guaranteedMessaging": {
+      "requireQueue": true,
+      "accessType": "exclusive",
+      "maxTtl": 3600,
+      "maxMsgSpoolUsage": 50
+    }
+  }
+}'
+```
+
+## Create a developer
+
+```
+
+```
+
+## Create an app
+
+```
+curl --location --request POST 'http://localhost:9090/v1/my-org/teams/shippingline/apps' \
+--header 'Authorization: Basic YXBpLXVzZXI6U29sYWNlMTIzIQ==' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+  "name": "https___api_preprod_euw1_traxens_io_ws_rest_callback_mock_server",
+  "internalName": "myBrokerNamingConvention",    
+  "displayName": "https___api_preprod_euw1_traxens_io_ws_rest_callback_mock_server",
+  "expiresIn": 0,
+  "apiProducts": [
+    "Test-API_PRODUCT"
+  ],
+  "attributes": [
+    {
+      "name": "equipmentId",
+      "value": "E1,E2"
+    }
+  ],
+  "credentials": {
+    "expiresAt": -1,
+    "issuedAt": 0,
+    "secret": {
+      "consumerKey": "my-key",
+      "consumerSecret": "my-secret"
+    }
+  }
+}'
+```
 
 # Integrating the Connector with API Management Platforms
 
 ## WSO2 API Management
+TBD
