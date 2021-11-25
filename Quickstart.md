@@ -19,7 +19,7 @@ If you don't have a Solace Cloud Account yet, you can sign up for a Free Trial P
 
 To start using PubSub+ Cloud, log in to the PubSub+Cloud Console. From there take a look around to familiarize yourself with the interface:
 
-1.  If you aren't logged into PubSub+ Cloud, in a browser, go to the PubSub+ Cloud[login page](https://console.solace.cloud/login) at [https://console.solace.cloud/login](https://console.solace.cloud/login).
+1.  If you aren't logged into PubSub+ Cloud, in a browser, go to the PubSub+ Cloud [login page](https://console.solace.cloud/login) at [https://console.solace.cloud/login](https://console.solace.cloud/login).
 2.  Enter in your email and password that you used when you signed up and then click **Sign in**.
 3.  You should now be logged in to the PubSub+Cloud Console.
 4.  [Take a tour](#tour-of-the-pubsubcloud-console) of the Cloud Console if it's your first time.
