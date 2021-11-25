@@ -208,7 +208,7 @@ curl --location --request POST 'http://{connector_host}:{connector_port}/v1/{org
 
 ## Create an API (Async API)
 
-`Test-API`
+The call below uploads and creates an Async API called `Test-API`.
 
 ```
 curl --location --request PUT 'http://{connector_host}:{connector_port}/v1/{org_name}/apis/Test-API' \
@@ -430,14 +430,14 @@ curl --location --request PUT 'http://{connector_host}:{connector_port}/v1/{org_
 
 ## Create an API Product
 
+Now let's package the API - configure which protocols and quotas, quality of service apply by using an API product called `Test-API_PRODUCT`. 
+
+Note how the requets below references the API we created in the previous step:
 ```
   "apis": [
       "Test-API"
   ],
 ```
-
-`Test-API_PRODUCT`
-
 ```
 curl --location --request POST 'http://{connector_host}:{connector_port}/v1/{org_name}/apiProducts' \
 --user {org_admin_name}:{org_admin_pwd}> \
@@ -455,13 +455,9 @@ curl --location --request POST 'http://{connector_host}:{connector_port}/v1/{org
     "dev"
   ],
   "name": "Test-API_PRODUCT",
-  "pubResources": [
-  ],
-  "subResources": [
-  ],
   "protocols": [
     {
-      "name": "jms",
+      "name": "https",
       "version": "1.1"
     }
   ],
@@ -478,9 +474,9 @@ curl --location --request POST 'http://{connector_host}:{connector_port}/v1/{org
 
 ## Create a developer
 
-```
-"userName": "daisy"
-```
+Next let's create a developer, who will be able to register apps in order to gain access to APIs.
+Take a note of the user name, we will need it in the call further below to register an application.
+`"userName": "daisy"`.
 
 
 ```
@@ -496,23 +492,36 @@ curl --location --request POST 'http://{connector_host}:{connector_port}/v1/{org
 ```
 
 ## Create an app
-* `{developer_name}`
 
+The last step is registering an app for the developer (`daisy` in the example above).
+We will also reference the API Product we have created before.
+
+* `{app_name}`: the name of the app we want to create, we can also use this later to retrieve app information.
+* `{developer_name}`: this is the developer's username, `daisy` in the example above.
+* `{api_product_name}`: the API Product name, `Test-API_PRODUCT` in the example we used above
+
+Once the app is registered the developer is able to connect to a Solace PubSub+ service, see the second call below on how the developer can retrieve app details including the connectivity information such as protocol, host and port.
 
 ```
 curl --location --request POST 'http://localhost:9090/v1/{org_name}/developers/{developer_name}/apps' \
 --user {org_admin_name}:{org_admin_pwd}> \
 --header 'Content-Type: application/json' \
 --data-raw '{
-  "name": "my-app",   
-  "displayName": "my-app",
+  "name": "{app_name}",   
+  "displayName": "{app_name}",
   "expiresIn": 0,
   "apiProducts": [
-    "Test-API_PRODUCT"
+    "{api_product_name}"
   ],
   "credentials": {
   }
 }'
+```
+
+Getting the app details:
+```
+curl --location 'http://localhost:9090/v1/{org_name}/developers/{developer_name}/apps/{app_name}' \
+--user {org_admin_name}:{org_admin_pwd}> 
 ```
 
 # Integrating the Connector with API Management Platforms
