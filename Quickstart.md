@@ -527,4 +527,14 @@ curl --location 'http://localhost:9090/v1/{org_name}/developers/{developer_name}
 # Integrating the Connector with API Management Platforms
 
 ## WSO2 API Management
-TBD
+TBD: where to get them from?
+
+The Username of the Account.
+
+The password of the Account.
+
+Developer name of the account.
+
+Developer organization name.
+
+TBD: link to WSO2 doc from here.
