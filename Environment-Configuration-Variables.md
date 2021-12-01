@@ -6,8 +6,8 @@ The following environment variables modify the configuration of the API Server.
 | LOG_LEVEL     | Enabled log level, all higher severity logs will also be emitted; uses [pino](https://www.npmjs.com/package/pino/v/3.0.0) log levels    | debug | N | debug |
 | DB_URL | The mongo db connection URL. Any database referenced in the URL will be ignored. The server uses the `platform` database for configuration data and a dedicated database per organization. |  | Y | Local database: `mongodb://localhost:27017/solace-platform?retryWrites=true`, Cloud (Atlas): `mongodb+srv://user:password@sandbox.ywyvl.mongodb.net/solace-platform?retryWrites=true&w=majority`|
 | PLATFORM_PORT | HTTP port of the server, defaults to `3000` if omitted | 3000 | N | 9090 |
+| HTTPS_PROXY | proxy to use for HTTPS requests. **Outbound calls from the connector are nearly exclusively using HTTPS**.| | N | http://localhost:8080 |
 | HTTP_PROXY | proxy to use for HTTP requests | | N | http://localhost:8080 |
-| HTTPS_PROXY | proxy to use for HTTPS requests. In most cases, this is the same as HTTP_PROXY | | N | http://localhost:8080 |
 | NO_PROXY | a comma-separated list of DNS suffixes or IP addresses that can be accessed without passing through the proxy | | N | *.internal,localhost |
 | APIS_PROXY_MODE | Switch the APIS resource into Event Portal proxy mode, which automatically exposes all Event API products | false | N | true |
 | **Authentication/IdP** |
