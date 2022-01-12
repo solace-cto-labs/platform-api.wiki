@@ -839,4 +839,23 @@ curl --location --request POST '{endpoint_url}/{topic}' \
 ```
 
 #### Subscribing to messages using MQTT
-https://chrome.google.com/webstore/detail/mqttbox/kaajoficamnjijhkeomgfljpicifbkaf
+If your Async API is available via MQTT you can use the information gathered above to subscribe to topics using an MQTT client.
+
+You need the following information:
+* `{endpoint_url}`: the endpoint URL (http or https)
+* `{topic}`: a topic subscription
+* `{consumer_key}`: your consumer key for the appropriate environment
+* `{consumer_secret}`: your consumer secret for the appropriate environment
+
+In this example we will use an MQTT client called [MQTT Box](https://chrome.google.com/webstore/detail/mqttbox/kaajoficamnjijhkeomgfljpicifbkaf) for demonstration purposes.
+
+** Note:** MQTT Box is available as a browser plugin or standalone application. You can use any other MQTT client that you wish instead.
+
+1. Create a connection to the PubSub+ service
+![image](https://user-images.githubusercontent.com/3858485/149144155-6d42e641-291d-419c-8ba4-c6a085933cea.png)
+2. Use the hostname and port from the `endpoint_url` as `Host` and select the appropriate `Protocol` in the drop down list , the screenshot illustrates the settings for the this example `ws://{service_id}.messaging.solace.cloud:8000` 
+3. Use your `{consumer_key}` as `Username` and the `{consumer_secret}` as `Password`
+![image](https://user-images.githubusercontent.com/3858485/149144919-8168c441-c38c-44c5-9e69-9810ddd97bfe.png)
+4. Save the connection, it should now show as connected.
+5. Add a subscription in MQTT Box using the `{topic}` that you want to subscribe to:
+![image](https://user-images.githubusercontent.com/3858485/149146371-3f1428e3-8ec1-4c48-9e3f-8a2ab7058461.png)
