@@ -534,9 +534,191 @@ This section describes the initial configuration of the Connector and WSO2 API M
 
 ### Prepare the API Management Connector
 
+An initial configuration of the Connector must be carried out using its REST API:
+* Setting up an Organization
+* Setting up an Envrionment
+* Setting up a generic developer (TODO -  streamline)
+
+#### Set up an organisation (tenant) in the connector
+
+In order to create an organisation the call must be made using credentials of a user with `platform-admin` privileges.
+(refer back to the deployment section which outlines how the users are configured).
+
+In the call below you need to replace the following (in addition to the common placeholders documented above):
+* `{connector_admin_name}`: user name of a user with platform-admin privileges 
+* `{connector_admin_pwd}`: password of the user with platform-admin privileges
+* `{cloud_token}`: an API token for Solace Cloud - see above for how to create this token
+* `{org_name}`: the name of the tenant you want to create.
+**Note: remember the `org_name` as you need it to configure the WSO2 API Management**
+
+```
+curl --location --request POST 'http://{connector_host}:{connector_port}/v1/organizations' \
+--user {connector_admin_name}:{connector_admin_pwd}> \
+--header 'Content-Type: application/json' \
+--data-raw '{
+  "name": "{org_name}",
+  "cloud-token": "{cloud_token}"
+}'
+```
+
+#### Create an environment - register a PubSub+ broker as an API gateway
+
+* `{service_id}`: the id of a PubSub+ broker in your Solace Cloud account. You can use the first cURL command below to retrieve a list of available services and their service ids.
+* if required adjust the protocols in the request - the Connector verifies that these protocols are enabled on the service you specify with `{service_id}`
+
+Retrieve services in the associated Solace Cloud account:
+```
+curl 'http://localhost:9090/v1/my-org/services' \
+--user {org_admin_name}:{org_admin_pwd}>
+```
+
+Locate the service you want to use for your environment in the response and take note of its `serviceId`, you need it in the payload of the next call to create an environment.
+
+Also take note of the endpoint URIs for `ws-mqtt`, `wss-mqtt`, `http` and `https`.
+See this partial example response of the REST call (the actual response may contain more protocols):
+```
+    "messagingProtocols": [
+      {
+        "compressed": "no",
+        "secure": "no",
+        "protocol": {
+          "name": "ws-mqtt",
+          "version": "3.1.1"
+        },
+        "transport": "WS",
+        "uri": "ws://{service_id}.messaging.solace.cloud:8000"
+      },
+      {
+        "compressed": "no",
+        "secure": "yes",
+        "protocol": {
+          "name": "wss-mqtt",
+          "version": "3.1.1"
+        },
+        "transport": "WSS",
+        "uri": "wss://{service_id}.messaging.solace.cloud:8443"
+      },
+      {
+        "compressed": "no",
+        "secure": "no",
+        "protocol": {
+          "name": "http",
+          "version": "1.1"
+        },
+        "transport": "HTTP",
+        "uri": "http://{service_id}.messaging.solace.cloud:9000"
+      },
+      {
+        "compressed": "no",
+        "secure": "yes",
+        "protocol": {
+          "name": "https",
+          "version": "1.1"
+        },
+        "transport": "HTTPS",
+        "uri": "https://{service_id}.messaging.solace.cloud:9443"
+      }
+    ],
+
+```
+
+Create an Environment:
+```
+curl --location --request POST 'http://{connector_host}:{connector_port}/v1/{org_name}/environments' \
+--user {org_admin_name}:{org_admin_pwd}> \
+--header 'Content-Type: application/json' \
+--data-raw '{
+  "name": "dev",
+  "displayName": "dev display name",
+  "description": "dev environment",
+  "serviceId": "{service_id}",
+  "exposedProtocols": [
+    {
+      "name": "secure-mqtt",
+      "version": "3.1.1"
+    },
+    {
+      "name": "https",
+      "version": "1.1"
+    }
+  ]
+}'
+```
+
+**Note: Remember the environment name as you will need to **
+
+#### Create a developer
+
+Next let's create a generic developer, which will be used by WSO2 API Management
+.
+Take a note of the user name, we will need it when configuring WSO2.
+`"userName": "wso2-apim"`.
+
+
+```
+curl --location --request POST 'http://{connector_host}:{connector_port}/v1/{org_name}/developers' \
+--header 'Content-Type: application/json' \
+--user {org_admin_name}:{org_admin_pwd}> \
+--data-raw '{
+    "email": "apim@wso2.org",
+    "firstName": "User",
+    "lastName": "APIM",
+    "userName": "wso2-apim"
+}'
+```
+
+
 ### Integrating the Connector into WSO2 API Management
 
+Open the `<API-M_HOME>/repository/conf/deployment.toml` file and add the following according to your account details. Make sure to restart the server after adding the configurations.
+
+```
+    [[apim.gateway.environment]]
+    name = <Name of the Solace Environment>
+    display_name = <Display Name of the Solace Environment>
+    type = <Type of the Environment>
+    display_in_api_console = <Displays the environment under 'Try it' in the API Developer Portal, in the API console>
+    description = <Description about Solace Environment>
+    provider = <Vendor name of the environment. (Must be "solace")>
+    service_url = <Base URL of the Solace broker>
+    username = <Username of the Solace broker account>
+    password = <Password of the Solace broker account>
+    ws_endpoint = <WS Endpoint of the Solace broker environment>
+    wss_endpoint = <WSS Endpoint of the Solace broker environment>
+    http_endpoint = <HTTP Endpoint of the Solace broker environment>
+    https_endpoint = <HTTPS Endpoint of the Solace broker environment>
+    show_as_token_endpoint_url = false
+
+    [apim.gateway.environment.properties]
+    Organization = <Password of the Solace broker account>
+    DevAccountName = <Password of the Solace broker account>
+```
+Note that only all these properties are mandatory, except show_as_token_endpoint_url.
+
+Use the following values for the properties:
+* `name`: the environment name must match the name of the environment that was configured in the Connector (previous step)
+* `display_name`: the friendly name of the environment that is displayed in API Management.
+* `type`: you can use `hybrid`
+* `display_in_api_console`: `true` or false
+* `description`: description as displayed in API Management
+* `provider`: must be `solace`
+* `service_url`: the base URL of the Connector - `http://{connector_host}:{connector_port}/v1`
+* `username`: the username of an organisation level administrator (org-admin) that is configured in the Connector - `{org_admin_name}` in cURL examples above
+* `password`: the password of the organisation level administrator (org-admin) that is configured in the Connector - `{org_admin_pwd}` in cURL examples above
+* `ws_endpoint`: use the endpoint URI for the `ws-mqtt` protocol as returned by the `services` REST API call in the section above
+* `wss_endpoint`: use the endpoint URI for the `wss-mqtt` protocol as returned by the `services` REST API call in the section above
+* `http_endpoint`: use the endpoint URI for the `http` protocol as returned by the `services` REST API call in the section above
+* `https_endpoint`: use the endpoint URI for the `https` protocol as returned by the `services` REST API call in the section above
+* `Organization`: the organization name as configured in the Connector  - `{org_name}`
+* `DevAccountName`: the name of the developer account - `wso2-apim` in the example configuration in the section above.
+
+The Solace broker gateway is now available in the API Publisher.
+
+![](https://apim.docs.wso2.com/en/4.1.0/assets/img/tutorials/solace/view-solace-broker.png)
+
 ### Creating and deploying an API
+
+You can use the Async API specification generated from the Solace PubSub+ Event Portal or any other source to create APIs in WSO2 API Manager.
 
 #### Importing an Async API
 
