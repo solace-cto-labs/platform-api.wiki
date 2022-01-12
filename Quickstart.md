@@ -802,29 +802,41 @@ In this section, you will subscribe to the AsyncAPI through the Developer Portal
 #### Generating keys
 
 1. In the sample application, click **Production Keys** and navigate to **OAuth2 Tokens**.
-![](https://apim.docs.wso2.com/en/4.1.0/assets/img/tutorials/solace/add-oauth-token.png)
-2. Select the required grant types and other options and click **GENERATE KEYS**. Copy the generated access token.
-![](https://apim.docs.wso2.com/en/4.1.0/assets/img/tutorials/solace/generate-keys.png)
+![image](https://user-images.githubusercontent.com/3858485/149137984-96f8528d-f4cd-49f4-bf5a-d37b6a23850c.png)
+2. Locate the consumer key and consumer secret, these will be used as credentials to connect to the Solace PubSub+ service.
 For instructions on generating keys see, Application Keys.
 
 #### Selecting the Async Protocol and Topic
 1. Select the Solace API and click on the **Solace Info** section in the left menu. This will render an information page like the following.
 ![](https://apim.docs.wso2.com/en/4.1.0/assets/img/tutorials/solace/solace-info.png)
-2.   Select the **Application**, **Environment**, and **Protocol** from the dropdowns of the info page.
-    
-    a.  **Application** - Select the required application of the subscribed Application of the Solace API.
-    b.  **Environment** - Select the deployed Solace broker environment that needs to be used.
-    c.  **Protocol** - Type of the transport protocol to invoke the Async topics with.
-    
-    The topics supported for the selected Application, Environment and Protocol will be rendered.
-    
-3.   Copy the **endpoint URL** of the protocol of the selected environment.
+2. Select the **Application**, **Environment**, and **Protocol** from the dropdowns of the info page.
+a. **Application** - Select the required application of the subscribed Application of the Solace API.
+b. **Environment** - Select the deployed Solace broker environment that needs to be used.
+c. **Protocol** - Type of the transport protocol to invoke the Async topics with.
+The topics supported for the selected Application, Environment and Protocol will be rendered.  
+3. Copy the **endpoint URL** of the protocol of the selected environment.
 ![](https://apim.docs.wso2.com/en/4.1.0/assets/img/tutorials/solace/add-endpoint.png)
 4. Copy the topic that needs to be consumed. Click on the **Copy** icon in front of the topic.
 ![](https://apim.docs.wso2.com/en/4.1.0/assets/img/tutorials/solace/consume-topic.png)
 5. Then use this information to create a request on the desired protocol to invoke the topic and consume the topic.
 
 #### Publishing messages using HTTP
+If your Async API is available via HTTP you can use the information gathered above to publish an event using a simple HTTP POST.
+
+You need the following information:
+* `{endpoint_url}`: the endpoint URL (http or https)
+* `{topic}`: a topic you wish to publish to
+* `{consumer_key}`: your consumer key for the appropriate environment
+* `{consumer_secret}`: your consumer secret for the appropriate environment
+
+```
+curl --location --request POST '{endpoint_url}/{topic}' \
+--header 'Content-Type: application/json' \
+--user {consumer_key}:{consumer_secret}> \
+--data-raw '{
+    "value": "1"
+}'
+```
 
 #### Subscribing to messages using MQTT
-
+https://chrome.google.com/webstore/detail/mqttbox/kaajoficamnjijhkeomgfljpicifbkaf
