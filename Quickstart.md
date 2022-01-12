@@ -527,6 +527,42 @@ curl --location 'http://localhost:9090/v1/{org_name}/developers/{developer_name}
 # Integrating the Connector with API Management Platforms
 
 ## WSO2 API Management
+
+The API Management Connector can be easily integrated with WSO2 API Management version 4.1.0 (and above).
+
+This section describes the initial configuration of the Connector and WSO2 API Management and provides a walkthrough of the API life cycle in WSO2 API Management.
+
+### Prepare the API Management Connector
+
+### Integrating the Connector into WSO2 API Management
+
+### Creating and deploying an API
+
+#### Importing an Async API
+
+#### Importing an Async API from Solace Event Portal
+
+#### Configuring Topics
+
+#### Viewing the Async API definition
+
+#### Deploying the API to the Solace broker
+
+### Subscribing to an API
+
+### Invoking an API
+
+#### Subscribing to the Solace API
+
+#### Generating keys
+
+#### Selecting the Async Protocol and Topic
+
+#### Publishing messages using HTTP
+
+#### Subscribing to messages using MQTT
+
+
 TBD: where to get them from?
 
 The Username of the Account.
