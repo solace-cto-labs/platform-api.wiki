@@ -102,9 +102,9 @@ Please enable the permissions for the following endpoints:
 * My Service, Organization Services
   ![image](https://user-images.githubusercontent.com/3858485/149919521-43d72a1a-245b-4698-9689-6be36a51d568.png)
 * Event Portal -> Designer Read
-  ![image](https://user-images.githubusercontent.com/3858485/142033214-1fc87724-d9a5-490d-be41-39f7ef6df517.png)
+  ![image](https://user-images.githubusercontent.com/3858485/149919820-de4c3cbe-f696-4eb2-b96c-82ed6785052e.png)
 * Event Portal -> Event API Products Read
-  ![image](https://user-images.githubusercontent.com/3858485/142033518-0c25cb2a-8f7b-405c-9473-ea6cc8bb1249.png)
+  ![image](https://user-images.githubusercontent.com/3858485/149919977-0c64d96d-1c2b-45cd-8cee-fa88b5391485.png)
 
 # Deploying the API Management Connector
 
