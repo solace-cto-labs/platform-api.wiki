@@ -100,7 +100,7 @@ You can use the following steps to create an API token:
 
 Please enable the permissions for the following endpoints:
 * My Service, Organization Services
-  ![image](https://user-images.githubusercontent.com/3858485/142032860-101aa0ec-fc4b-4555-90e5-9dfc81308b63.png)
+  ![image](https://user-images.githubusercontent.com/3858485/149919521-43d72a1a-245b-4698-9689-6be36a51d568.png)
 * Event Portal -> Designer Read
   ![image](https://user-images.githubusercontent.com/3858485/142033214-1fc87724-d9a5-490d-be41-39f7ef6df517.png)
 * Event Portal -> Event API Products Read
