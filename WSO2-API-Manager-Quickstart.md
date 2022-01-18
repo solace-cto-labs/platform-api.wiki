@@ -294,13 +294,13 @@ Open the `<API-M_HOME>/repository/conf/deployment.toml` file and add the followi
     display_in_api_console = <Displays the environment under 'Try it' in the API Developer Portal, in the API console>
     description = <Description about Solace Environment>
     provider = <Vendor name of the environment. (Must be "solace")>
-    service_url = <Base URL of the Solace broker>
-    username = <Username of the Solace broker account>
-    password = <Password of the Solace broker account>
-    ws_endpoint = <WS Endpoint of the Solace broker environment>
-    wss_endpoint = <WSS Endpoint of the Solace broker environment>
-    http_endpoint = <HTTP Endpoint of the Solace broker environment>
-    https_endpoint = <HTTPS Endpoint of the Solace broker environment>
+    service_url = <Base URL of the Solace API-Management Connector>
+    username = <Username of the Solace API-Management Connector account>
+    password = <Password of the Solace API-Management Connector account>
+    ws_endpoint = <WS Endpoint of the Solace PubSub+ Service>
+    wss_endpoint = <WSS Endpoint of the Solace PubSub+ Service>
+    http_endpoint = <HTTP Endpoint of the Solace PubSub+ Service>
+    https_endpoint = <HTTPS Endpoint of the Solace PubSub+ Service>
     show_as_token_endpoint_url = false
 
     [apim.gateway.environment.properties]
