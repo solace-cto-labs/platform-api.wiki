@@ -40,7 +40,7 @@ The PubSub+Cloud Console is the interface for you to access the PubSub+ Cloud se
 
 To access these services, you can select the tool from the navigation bar or click a card on the **Welcome** page.
 
-To manage event streaming, you use Mission Control. Mission Control. Mission Control provides the following tools:
+To manage event streaming, you use Mission Control that provides the following tools:
 
 * Cluster Manager: You use this tool create, configure, and manage event broker services. For more information, see [Cluster Manager](Event-Mesh/Cluster-Manager.htm). 
 * MeshManager: You use this tool to visualize and connect your event broker services. For more information, see [MeshManager (Beta)](Event-Mesh/Mesh-Builder.htm).
@@ -57,7 +57,7 @@ After you have logged into the PubSub+Cloud Console, you'll see a welcome page w
 
 ![](https://docs.solace.com/Resources/Images/Cloud/welcome_page_only.png)
 
-On the navigation bar, is Mission Control. Mission Control allows you create and configure event streaming. In particular, you use **Cluster Manager** to create and manage your event broker service. When you launch Cluster Manager, you go to the **Services** page. This page shows you the event broker services that are available to you. If this your first service on the account, there won't be any services. Follow these steps to create your event broker service:
+On the navigation bar, is Mission Control. It allows you create and configure event streaming. In particular, you use **Cluster Manager** to create and manage your event broker service. When you launch Cluster Manager, you go to the **Services** page. This page shows you the event broker services that are available to you. If this your first service on the account, there won't be any services. Follow these steps to create your event broker service:
 
 1.  If you aren't logged into PubSub+ Cloud, in a browser, go to the PubSub+ Cloud [login page](https://console.solace.cloud/login).
 2.  In the PubSub+Cloud Console, on the navigation bar, select Cluster Manager .
