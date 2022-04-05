@@ -338,7 +338,7 @@ You can use the Async API specification generated from the Solace PubSub+ Event 
 
 Before you begin: Make sure that you have integrated the Solace event broker with WSO2 API Manager as shown in the above section.
 
-1.  Login to the API Publisher via **https://<hostname>:9443/publisher**
+1.  Login to the API Publisher via **`https://<hostname>:9443/publisher`**
 2.  Click **CREATE API** and then click **Import AsyncAPI Definition**
 ![](https://apim.docs.wso2.com/en/4.1.0/assets/img/tutorials/solace/import-asyncapi.png)
 3.  The following two options to import the AsynAPI definition appear.
@@ -350,18 +350,24 @@ Before you begin: Make sure that you have integrated the Solace event broker wit
     
     If the Async API specification is a valid Solace Async API specification, the portal will display the `Identified as Solace Event Portal API` tag.
     
+    A valid Solace Async API specification must contain `x-origin: vendor: solace` extension like in this example
+
+```
+asyncapi: 2.2.0
+info:
+  title: WSO2 Sample
+  version: 1.0.0
+  description: Some description
+  x-origin:
+    vendor: solace
+```
+
 3.  Edit the Solace Async API information and click **Create**.
     
 
 **Note**
 
 The Async API definition of the Solace API will contain the specific API definition, with the supported protocols, such as HTTP, MQTT, AMQP, that the API topics have to use. You do not need to provide the protocol information separately
-
-## Importing an Async API from Solace Event Portal
-
-When you choose the `AsyncAPI URL` option during import you can provide the URL of the AsyncAPI spec published in Solace Event Portal.
-
-See [Creating and Sharing Event API Products](https://docs.solace.com/Cloud/Event-Portal/get-started-event-api-products.htm) for details.
 
 ## Configuring Topics
 1. Click **Topics** to navigate to the topics page.
@@ -375,7 +381,7 @@ The topics will be created automatically from the Solace AsyncAPI definition pro
 
 **Note**
 
-The Solace API specification cannot be edited from the API manager Publisher portal. But the specification can be downloaded and changed externally to make the required changes.
+You can edit the AsyncAPI specification in API Manager Publisher Portal directly in **AsyncAPI Definition** viewer by clicking on `Edit`. 
 
 **Warn**
 
